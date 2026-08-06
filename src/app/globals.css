@@ -1,0 +1,204 @@
+@import 'tailwindcss';
+
+/*
+  AUTO RAGUSA — KONTROLNA PLOČA
+
+  Podloga je instrument-crna, ne čista crna: prava ploča je udubljena i
+  svjetlija prema sredini. Sve što svijetli, svijetli zato što nešto znači.
+
+  Tri tvrda pravila:
+  1. Nikad više od dvije upaljene boje u jednom viewportu. Prave ploče su
+     uglavnom tamne; ako sve gori, ništa ne znači.
+  2. Ledeno plava je dugo svjetlo i pali se točno jednom na stranici, na
+     pločici ovlaštenog partnera.
+  3. Crvena je ili stop ili primarna radnja. Nikad ukras.
+*/
+
+@theme {
+  /* Podloga i plohe */
+  --color-panel: #0e1012;
+  --color-panel-2: #121518;
+  --color-bezel: #16191c;
+  --color-bezel-2: #1c2126;
+  --color-edge: #262c32;
+  --color-edge-2: #343c44;
+
+  /* Očitanja */
+  --color-read: #e2e8ec;
+  --color-read-2: #99a3ab;
+  --color-read-3: #6a747c;
+
+  /* Osvjetljenje ploče */
+  --color-signal: #c10f1b;
+  --color-signal-hot: #ff2f3d;
+  --color-amber: #f0a020;
+  --color-amber-hot: #ffbe4d;
+  --color-beam: #5fc8ff;
+  --color-go: #4ec27a;
+
+  --font-display: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, 'SF Mono', monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-needle: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: #0e1012;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #0e1012;
+  color: var(--color-read);
+  font-family: var(--font-sans);
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  /* clip, ne hidden — hidden ubija position:sticky i ScrollTrigger pozicije. */
+  overflow-x: clip;
+}
+
+::selection {
+  background: #c10f1b;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* ── Lenis ─────────────────────────────────────────────────────────── */
+html.lenis {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ── Materijali ────────────────────────────────────────────────────── */
+
+/*
+  Udubljena instrument ploča. Radijalno svjetlije prema sredini, kao da je
+  iznad nje jedna žarulja pozadinskog osvjetljenja.
+*/
+@utility binnacle {
+  background: radial-gradient(
+    120% 90% at 50% 34%,
+    var(--color-panel-2) 0%,
+    var(--color-panel) 62%,
+    #090b0d 100%
+  );
+}
+
+/* Podignuta ploha s jednim svijetlim gornjim bridom — rub lijevanog okvira. */
+@utility bezel {
+  background: linear-gradient(180deg, var(--color-bezel-2) 0%, var(--color-bezel) 100%);
+  border: 1px solid var(--color-edge);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Utisnuto polje: obrnuti brid, kao prorez u ploči. */
+@utility recess {
+  background: #0b0d0f;
+  border: 1px solid #0a0c0e;
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.9),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* ── Tipografija ───────────────────────────────────────────────────── */
+
+/* Brojčanik: široki rez Archiva, kao tisak na skali. */
+@utility dial-type {
+  font-family: var(--font-display);
+  font-stretch: 118%;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Naslov sekcije: uski rez, verzal, kao natpis iznad boksa. */
+@utility panel-heading {
+  font-family: var(--font-display);
+  font-stretch: 84%;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.9;
+}
+
+/* Tehničko očitanje. */
+@utility readout {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-read-3);
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Svjetlo ───────────────────────────────────────────────────────── */
+
+/*
+  Upaljena lampica. Glow ide kroz drop-shadow na currentColor pa jedna klasa
+  radi za svaku boju.
+*/
+@utility lit {
+  filter: drop-shadow(0 0 5px currentColor) drop-shadow(0 0 16px currentColor);
+}
+
+/* Meko svjetlo iza upaljenog elementa, za CTA. */
+@utility bloom {
+  box-shadow:
+    0 0 22px -8px currentColor,
+    0 0 54px -22px currentColor;
+}
+
+/* ── Rasporedi ─────────────────────────────────────────────────────── */
+
+@utility rule-h {
+  background: linear-gradient(90deg, transparent, var(--color-edge) 10%, var(--color-edge) 90%, transparent);
+  height: 1px;
+}
+
+/* Sitne crtice skale. */
+@utility ticks {
+  background-image: repeating-linear-gradient(90deg, var(--color-edge-2) 0 1px, transparent 1px 100%);
+  background-size: 9px 100%;
+}
+
+/* ── Smanjeno gibanje ──────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Lampice ne trepere; jednostavno gore. Kazaljka stoji na stvarnom satu. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
