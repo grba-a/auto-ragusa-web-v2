@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next'
 import { Shell } from '@/components/Shell'
 import { hr } from '@/content/hr'
 import { baseUrl, site } from '@/lib/site'
-import { languageAlternates } from '@/lib/routes'
 import '../globals.css'
 
 export const metadata: Metadata = {
@@ -10,11 +9,10 @@ export const metadata: Metadata = {
   title: hr.meta.title,
   description: hr.meta.description,
   applicationName: site.name,
-  alternates: { canonical: '/', languages: languageAlternates },
+  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'hr_HR',
-    alternateLocale: ['en_GB'],
     siteName: site.name,
     title: hr.meta.title,
     description: hr.meta.description,

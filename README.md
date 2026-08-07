@@ -25,17 +25,16 @@ Pravila sustava: [DESIGN.md](DESIGN.md). Činjenice o klijentu: [PRODUCT.md](PRO
 
 ```
 src/
-├── app/(hr)/          /      hrvatski
-├── app/(en)/en/       /en    engleski
+├── app/(hr)/          /      jedina ruta
 ├── app/api/termin/    obrazac
 ├── components/        jedna komponenta po sekciji + Telltale, Dial, ui/Button
-├── content/           hr.ts i en.ts, u paru kroz types.ts
+├── content/           hr.ts, tipiziran kroz types.ts
 ├── lib/               site.ts (činjenice) · gsap.ts · media.ts · schema.ts
 └── assets/raw|img/    originali i gradirani .webp
 ```
 
-Dvije rute, jedna po jeziku. Bez podstranica — sve stane na jednu stranicu i
-svaka bi podstranica bila razrjeđivanje.
+Jedna ruta. Bez podstranica i bez druge jezične verzije — klijent je odlučio da
+web ide samo na hrvatskom, a sve stane na jednu stranicu.
 
 `src/lib/site.ts` je jedini izvor istine za telefon, adresu i satnicu. Ništa u
 komponentama ne smije nositi te podatke kao literal.
@@ -47,7 +46,7 @@ komponentama ne smije nositi te podatke kao literal.
 | `npm run dev` | razvojni server na 3600 |
 | `npm run build` | produkcijski build |
 | `npm run media` | gradira fotografije iz `raw/` u `img/` |
-| `npm run shots` | vizualna provjera, `--reduced`, `--url /en` |
+| `npm run shots` | vizualna provjera, `--reduced` |
 
 ## Dodavanje fotografije
 
@@ -55,7 +54,7 @@ komponentama ne smije nositi te podatke kao literal.
 2. Red u `SHOTS` u `scripts/media.mjs` — naziv, širina, `NEUTRAL` ili `COOL`
 3. `npm run media`
 4. Slot u `src/lib/media.ts`
-5. Natpis i `alt` u `hr.ts` i `en.ts`
+5. Natpis i `alt` u `hr.ts`
 
 Gradiraj uvijek iz `raw/`. Grade iz već izvezenog `.webp` se slaže sam na sebe
 i cijeli set posivi.

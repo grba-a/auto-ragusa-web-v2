@@ -47,7 +47,7 @@ export function Contact({ c }: { c: SiteContent }) {
 
   return (
     <section ref={root} id="kontakt" className="scroll-mt-20 border-t border-edge py-20 md:py-28">
-      <div className="mx-auto w-full max-w-[86rem] px-5 md:px-10">
+      <div className="mx-auto w-full px-5 md:px-10 lg:px-16 xl:px-24">
         <p data-bit className="readout">
           07
         </p>

@@ -18,9 +18,20 @@ import type { SiteContent } from '@/content/types'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 
+/*
+  Polje je ploha, ne podcrta.
+
+  Prije je bila samo tanka linija u `edge` na gotovo crnoj podlozi, pa se nije
+  vidjelo da ondje uopće ima gdje pisati — obrazac je izgledao kao popis
+  natpisa u praznom prostoru. Sada polje ima vlastitu plohu i obrub, a fokus
+  gori jantarom, istim jezikom kojim gori upaljena lampica.
+*/
 const FIELD =
-  'w-full border-0 border-b border-edge bg-transparent px-0 py-3 text-[1rem] text-white ' +
-  'placeholder:text-[#4a535a] focus:border-amber focus:outline-none transition-colors duration-200'
+  'w-full border border-edge-2 bg-[#14171a] px-4 py-3.5 text-[1rem] text-white ' +
+  'placeholder:text-[#5a636b] transition-[border-color,box-shadow,background-color] duration-200 ' +
+  'hover:border-[#434d57] focus:border-amber focus:bg-[#181c20] focus:shadow-[0_0_0_1px_#f0a020,0_0_18px_-6px_#f0a020] focus:outline-none'
+
+const LABEL = 'readout mb-2 block text-read-2'
 
 export function Booking({ c }: { c: SiteContent }) {
   const root = useRef<HTMLElement>(null)
@@ -81,15 +92,22 @@ export function Booking({ c }: { c: SiteContent }) {
 
   return (
     <section ref={root} id="termin" className="scroll-mt-20 border-t border-edge bg-[#0b0d0f] py-20 md:py-32">
-      <div className="mx-auto w-full max-w-[86rem] px-5 md:px-10">
-        <div data-head className="max-w-[52ch]">
-          <p className="readout">06</p>
-          <h2 className="panel-heading mt-3 text-[clamp(2rem,5vw,3.6rem)]">{c.booking.heading}</h2>
-          <p className="mt-5 text-[1.0625rem] leading-[1.62] text-read-2">{c.booking.lead}</p>
-        </div>
+      <div className="mx-auto w-full px-5 md:px-10 lg:px-16 xl:px-24">
+        {/*
+          Dva stupca na desktopu: poruka lijevo, obrazac desno. Polja unutar
+          obrasca ostaju jedno ispod drugoga — stupci dijele sekciju, ne unos.
+          Lijevi stupac je ljepljiv pa naslov ostaje uz polja dok se ispunjava.
+        */}
+        <div className="grid gap-12 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-16 lg:gap-24">
+          <div data-head className="md:sticky md:top-28 md:self-start">
+            <p className="readout">06</p>
+            <h2 className="panel-heading mt-3 text-[clamp(2rem,4vw,3.2rem)]">{c.booking.heading}</h2>
+            <p className="mt-5 max-w-[42ch] text-[1.0625rem] leading-[1.62] text-read-2">{c.booking.lead}</p>
+          </div>
 
+          <div>
         {status === 'sent' ? (
-          <div className="bezel mt-12 flex flex-col items-start gap-4 p-9 md:mt-16 md:p-12">
+          <div className="bezel flex flex-col items-start gap-4 p-9 md:p-12">
             <span className="text-go">
               <Telltale id="mehanika" size={38} className="lit" />
             </span>
@@ -100,11 +118,11 @@ export function Booking({ c }: { c: SiteContent }) {
             </ButtonLink>
           </div>
         ) : (
-          <form onSubmit={onSubmit} noValidate className="mt-12 md:mt-16">
+          <form onSubmit={onSubmit} noValidate>
             {/* Birač simptoma */}
             <fieldset>
-              <legend className="readout mb-4">{c.booking.symptomHeading}</legend>
-              <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3">
+              <legend className="readout mb-4 text-read-2">{c.booking.symptomHeading}</legend>
+              <div className="grid grid-cols-2 gap-2.5 md:gap-3">
                 {c.booking.symptoms.map((s) => {
                   const on = symptom === s.id
                   return (
@@ -137,10 +155,14 @@ export function Booking({ c }: { c: SiteContent }) {
               {errors.symptom && <p className="mt-3 text-[0.8125rem] text-[#ff6b74]">{errors.symptom}</p>}
             </fieldset>
 
-            {/* Polja */}
-            <div className="mt-12 grid gap-x-12 gap-y-7 md:grid-cols-2">
+            {/*
+              Jedan stupac, uži od kontejnera. Dva stupca su oko tjerala
+              lijevo-desno kroz obrazac; kratka okomita linija se ispuni brže i
+              nigdje ne treba pogoditi koje polje ide sljedeće.
+            */}
+            <div className="mt-10 space-y-6">
               <div data-field>
-                <label htmlFor="name" className="readout">
+                <label htmlFor="name" className={LABEL}>
                   {c.booking.fields.name}
                 </label>
                 <input id="name" name="name" autoComplete="name" className={FIELD} />
@@ -148,7 +170,7 @@ export function Booking({ c }: { c: SiteContent }) {
               </div>
 
               <div data-field>
-                <label htmlFor="phone" className="readout">
+                <label htmlFor="phone" className={LABEL}>
                   {c.booking.fields.phone}
                 </label>
                 <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" className={FIELD} />
@@ -156,7 +178,7 @@ export function Booking({ c }: { c: SiteContent }) {
               </div>
 
               <div data-field>
-                <label htmlFor="email" className="readout">
+                <label htmlFor="email" className={LABEL}>
                   {c.booking.fields.email} <span className="text-read-3 normal-case">· {c.booking.optional}</span>
                 </label>
                 <input id="email" name="email" type="email" autoComplete="email" className={FIELD} />
@@ -164,7 +186,7 @@ export function Booking({ c }: { c: SiteContent }) {
               </div>
 
               <div data-field>
-                <label htmlFor="vehicle" className="readout">
+                <label htmlFor="vehicle" className={LABEL}>
                   {c.booking.fields.vehicle} <span className="text-read-3 normal-case">· {c.booking.optional}</span>
                 </label>
                 <input
@@ -175,22 +197,22 @@ export function Booking({ c }: { c: SiteContent }) {
                 />
               </div>
 
-              <div data-field className="md:col-span-2">
-                <label htmlFor="message" className="readout">
+              <div data-field>
+                <label htmlFor="message" className={LABEL}>
                   {c.booking.fields.message}{' '}
                   <span className="text-read-3 normal-case">· {c.booking.optional}</span>
                 </label>
                 <textarea
                   id="message"
                   name="message"
-                  rows={3}
+                  rows={4}
                   placeholder={c.booking.fields.messagePlaceholder}
                   className={`${FIELD} resize-none`}
                 />
               </div>
             </div>
 
-            <label data-field className="mt-9 flex cursor-pointer items-center gap-3 text-[0.9375rem] text-read-2">
+            <label data-field className="mt-8 flex cursor-pointer items-center gap-3 text-[0.9375rem] text-read-2">
               {/* Kvačica je SVG u background-image jer appearance:none makne i nju. */}
               <input
                 type="checkbox"
@@ -201,11 +223,11 @@ export function Booking({ c }: { c: SiteContent }) {
               {c.booking.fields.pickup}
             </label>
 
-            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
               <Button type="submit" variant="signal" disabled={status === 'sending'}>
                 {status === 'sending' ? c.booking.sending : c.booking.submit}
               </Button>
-              <p className="readout max-w-[34ch] normal-case">{c.booking.privacy}</p>
+              <p className="readout max-w-[30ch] normal-case">{c.booking.privacy}</p>
             </div>
 
             {status === 'error' && (
@@ -218,6 +240,8 @@ export function Booking({ c }: { c: SiteContent }) {
             )}
           </form>
         )}
+          </div>
+        </div>
       </div>
     </section>
   )

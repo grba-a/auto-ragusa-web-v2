@@ -45,6 +45,8 @@ export interface SiteContent {
     menu: string
     close: string
     skip: string
+    /** Pristupačan naziv plutajućeg gumba za poziv. */
+    call: string
   }
 
   hero: {
@@ -154,9 +156,9 @@ export interface SiteContent {
   footer: {
     tagline: string
     rights: string
-    langSwitch: string
-    langHref: string
     credits: string
+    navHeading: string
+    contactHeading: string
   }
 
   /** Nikad na ekranu. Ide samo u JSON-LD. */

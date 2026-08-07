@@ -1,11 +1,11 @@
 import { buildSchema } from '@/lib/schema'
 import type { SiteContent } from '@/content/types'
 
-export function JsonLd({ c, locale }: { c: SiteContent; locale: 'hr' | 'en' }) {
+export function JsonLd({ c }: { c: SiteContent }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(buildSchema(c, locale)) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(buildSchema(c)) }}
     />
   )
 }

@@ -19,9 +19,21 @@ export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
+    /*
+      Glađenje ide kroz `lerp`, ne kroz `duration`.
+
+      S `duration` Lenis svaki potez kotačića animira na fiksno trajanje, pa
+      brzo uzastopno skrolanje ulazi u red čekanja i osjeti se kao da kolo
+      klizi — pokret se nastavlja i kad si stao. `lerp` umjesto toga svaki
+      frame primakne stvarnoj poziciji za postotak razlike, pa se nagomilani
+      potezi zbrajaju odmah i kotačić ostaje prirodan.
+
+      0.14 je blizu native osjećaja, uz tek toliko glađenja da paralaks i
+      otkrivanje slika ne trzaju.
+    */
     const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t) => 1 - Math.pow(1 - t, 3.2),
+      lerp: 0.14,
+      wheelMultiplier: 1.1,
       smoothWheel: true,
       // Dodir ima vlastitu inerciju; sinkronizacija je čini gumenom.
       syncTouch: false,

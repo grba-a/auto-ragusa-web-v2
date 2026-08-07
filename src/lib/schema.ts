@@ -5,7 +5,7 @@ import type { SiteContent } from '@/content/types'
  * AutoRepair JSON-LD. Ocjena je stvarna i provjerljiva na Googleu, pa smije
  * u aggregateRating; da nije, ne bi je bilo.
  */
-export function buildSchema(c: SiteContent, locale: 'hr' | 'en') {
+export function buildSchema(c: SiteContent) {
   const url = baseUrl()
   const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 
@@ -15,7 +15,7 @@ export function buildSchema(c: SiteContent, locale: 'hr' | 'en') {
     '@id': `${url}/#organizacija`,
     name: site.name,
     description: c.meta.description,
-    url: locale === 'hr' ? url : `${url}/en`,
+    url,
     telephone: '+385 20 418 509',
     email: site.email,
     foundingDate: String(site.founded),
@@ -56,7 +56,7 @@ export function buildSchema(c: SiteContent, locale: 'hr' | 'en') {
     sameAs: [site.social.facebook, site.social.instagram, site.social.peugeot, site.social.citroen],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: locale === 'hr' ? 'Usluge' : 'Services',
+      name: 'Usluge',
       itemListElement: c.seo.services.map((s) => ({
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name: s.name, description: s.description, serviceType: s.name },

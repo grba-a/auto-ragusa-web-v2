@@ -63,7 +63,7 @@ export function Steps({ c }: { c: SiteContent }) {
 
   return (
     <section ref={root} id="tijek" className="scroll-mt-20 py-20 md:py-32">
-      <div className="mx-auto w-full max-w-[86rem] px-5 md:px-10">
+      <div className="mx-auto w-full px-5 md:px-10 lg:px-16 xl:px-24">
         <div data-head className="max-w-[52ch]">
           {/* Nadnaslov nosi broj i naziv iz navigacije, ne ponovljeni naslov. */}
           <p className="readout">02 / {c.nav.items[0].label}</p>

@@ -18,6 +18,7 @@ export const hr: SiteContent = {
     menu: 'Otvori izbornik',
     close: 'Zatvori izbornik',
     skip: 'Na sadržaj',
+    call: 'Nazovi Auto Ragusu',
   },
 
   hero: {
@@ -245,9 +246,9 @@ export const hr: SiteContent = {
   footer: {
     tagline: 'Ovlašteni serviser Peugeot i Citroën, Dubrovnik',
     rights: 'Sva prava zadržana.',
-    langSwitch: 'English',
-    langHref: '/en',
     credits: 'Fotografije: Auto Ragusa',
+    navHeading: 'Stranica',
+    contactHeading: 'Kontakt',
   },
 
   seo: {

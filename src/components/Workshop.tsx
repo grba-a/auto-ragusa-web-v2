@@ -40,7 +40,7 @@ export function Workshop({ c }: { c: SiteContent }) {
 
   return (
     <section ref={root} id="radionica" className="scroll-mt-20 py-20 md:py-28">
-      <div className="mx-auto w-full max-w-[86rem] px-5 md:px-10">
+      <div className="mx-auto w-full px-5 md:px-10 lg:px-16 xl:px-24">
         <div data-head className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-end md:gap-20">
           <div>
             <p className="readout">05</p>
@@ -62,12 +62,12 @@ export function Workshop({ c }: { c: SiteContent }) {
           />
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(14,16,18,0.5)_0%,transparent_28%,transparent_72%,rgba(14,16,18,0.6)_100%)]" />
         </div>
-        <figcaption className="mx-auto w-full max-w-[86rem] px-5 md:px-10">
+        <figcaption className="mx-auto w-full px-5 md:px-10 lg:px-16 xl:px-24">
           <span className="readout mt-3 block">{lead.caption}</span>
         </figcaption>
       </figure>
 
-      <div className="mx-auto mt-4 w-full max-w-[86rem] px-5 md:mt-6 md:px-10">
+      <div className="mx-auto mt-4 w-full px-5 md:mt-6 md:px-10 lg:px-16 xl:px-24">
         <div className="grid gap-4 sm:grid-cols-3 md:gap-6">
           {rest.map((s) => (
             <figure key={s.id} data-shot>

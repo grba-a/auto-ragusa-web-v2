@@ -62,7 +62,7 @@ export function Authorized({ c }: { c: SiteContent }) {
 
   return (
     <section ref={root} className="border-y border-edge py-20 md:py-32">
-      <div className="mx-auto grid w-full max-w-[86rem] items-center gap-12 px-5 md:grid-cols-2 md:gap-20 md:px-10">
+      <div className="mx-auto grid w-full items-center gap-12 px-5 md:grid-cols-2 md:gap-20 md:px-10 lg:px-16 xl:px-24">
         <div>
           <p data-beam className="mb-6 inline-flex items-center gap-3 text-beam">
             <Telltale id="beam" size={30} className="lit" />

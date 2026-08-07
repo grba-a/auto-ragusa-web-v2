@@ -161,6 +161,6 @@ se ne procjenjuju okom. Prihvatljivo stanje:
 - `crvena na` sadrži samo `A`, `SPAN`, `BUTTON`
 - `konzola: čisto`
 
-Varijante: `--reduced`, `--url /en`. Skrola se kroz `window.__lenis`, ne kroz
+Varijanta: `--reduced`. Skrola se kroz `window.__lenis`, ne kroz
 `window.scrollTo`; native skok otkine Lenisa od ScrollTriggera pa polovica
 sekcija ostane u ulaznom stanju i snimka pokaže prazninu koje na ekranu nema.

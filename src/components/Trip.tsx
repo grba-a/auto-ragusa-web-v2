@@ -51,7 +51,7 @@ export function Trip({ c }: { c: SiteContent }) {
 
   return (
     <section ref={root} className="border-y border-edge bg-[#0b0d0f]">
-      <div className="mx-auto w-full max-w-[86rem] px-5 md:px-10">
+      <div className="mx-auto w-full px-5 md:px-10 lg:px-16 xl:px-24">
         <div className="grid grid-cols-2 divide-x divide-edge md:grid-cols-4">
           {c.trip.readouts.map((r, i) => (
             <div

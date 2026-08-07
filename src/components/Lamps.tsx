@@ -77,7 +77,7 @@ export function Lamps({ c }: { c: SiteContent }) {
 
   return (
     <section ref={root} id="usluge" className="scroll-mt-20 border-t border-edge py-20 md:py-32">
-      <div className="mx-auto w-full max-w-[86rem] px-5 md:px-10">
+      <div className="mx-auto w-full px-5 md:px-10 lg:px-16 xl:px-24">
         <div data-head className="max-w-[56ch]">
           <p className="readout">03 / {c.nav.items[1].label}</p>
           <h2 className="panel-heading mt-4 text-[clamp(2rem,5vw,3.6rem)]">{c.lamps.heading}</h2>

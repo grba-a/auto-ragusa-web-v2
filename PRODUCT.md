@@ -86,8 +86,8 @@ while still servicing every other make.
   decision, client's.)
 - Peugeot and Citroën marks may appear **only** as photographed on the authorised-partner
   plaque, never redrawn or set as vector logos.
-- Croatian is the primary language, English the second. Both need full `latin-ext`
-  (č ć š ž đ).
+- Croatian only. A second language was considered and dropped. Fonts still need full
+  `latin-ext` (č ć š ž đ).
 - Logo currently exists only as a 600px transparent PNG. Vector is outstanding.
 - Booking form has no mail transport yet; `RESEND_API_KEY` and mailbox access outstanding.
 - Coordinates for the entrance are approximate (42.6592, 18.0768) and unconfirmed.

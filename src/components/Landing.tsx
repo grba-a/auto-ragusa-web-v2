@@ -9,6 +9,7 @@ import { Workshop } from './Workshop'
 import { Booking } from './Booking'
 import { Contact } from './Contact'
 import { Footer } from './Footer'
+import { CallFab } from './CallFab'
 import { JsonLd } from './JsonLd'
 import type { SiteContent } from '@/content/types'
 
@@ -23,10 +24,10 @@ import type { SiteContent } from '@/content/types'
  * tekstom u margini, forma i karta. Ako ikad dvije počnu izgledati isto,
  * jednu treba prepraviti, ne obje malo dotjerati.
  */
-export function Landing({ c, locale }: { c: SiteContent; locale: 'hr' | 'en' }) {
+export function Landing({ c }: { c: SiteContent }) {
   return (
     <>
-      <JsonLd c={c} locale={locale} />
+      <JsonLd c={c} />
       <Nav c={c} />
       <main>
         <Hero c={c} />
@@ -40,6 +41,7 @@ export function Landing({ c, locale }: { c: SiteContent; locale: 'hr' | 'en' }) 
         <Contact c={c} />
       </main>
       <Footer c={c} />
+      <CallFab c={c} />
     </>
   )
 }

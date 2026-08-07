@@ -31,7 +31,7 @@ export function Errands({ c }: { c: SiteContent }) {
 
   return (
     <section ref={root} className="bg-[#0b0d0f] py-20 md:py-28">
-      <div className="mx-auto w-full max-w-[86rem] px-5 md:px-10">
+      <div className="mx-auto w-full px-5 md:px-10 lg:px-16 xl:px-24">
         <div data-head className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="readout">04</p>

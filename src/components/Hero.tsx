@@ -43,7 +43,6 @@ export function Hero({ c }: { c: SiteContent }) {
         })
           .from('[data-lead]', { y: 14, opacity: 0, duration: 0.75, ease: 'expo.out' }, '-=0.6')
           .from('[data-cta] > *', { y: 12, opacity: 0, duration: 0.6, stagger: 0.07, ease: 'expo.out' }, '-=0.45')
-          .from('[data-corner]', { opacity: 0, duration: 0.6 }, '-=0.5')
 
         // Provjera žarulja kreće kad je naslov gotov, ne prije.
         if (lamps.length) tl.add(bulbCheck(lamps, [], 0), mobile ? '-=0.2' : '-=0.35')
@@ -75,7 +74,7 @@ export function Hero({ c }: { c: SiteContent }) {
         <div className="absolute inset-0 bg-[radial-gradient(115%_85%_at_50%_38%,transparent_0%,#0e1012_72%)]" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-[86rem] flex-1 flex-col justify-between px-5 md:px-10">
+      <div className="mx-auto flex w-full flex-1 flex-col justify-between px-5 md:px-10 lg:px-16 xl:px-24">
         <div className="grid flex-1 items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.28fr)] md:gap-14">
           {/* Brojčanik */}
           <div className="order-2 flex justify-center md:order-1 md:justify-start">
@@ -140,10 +139,6 @@ export function Hero({ c }: { c: SiteContent }) {
         </div>
       </div>
 
-      {/* Očitanje u kutu: gdje smo, bez da traži pažnju. */}
-      <p data-corner className="readout absolute top-24 right-5 hidden md:right-10 md:block">
-        {c.hero.dialCaption}
-      </p>
     </section>
   )
 }
